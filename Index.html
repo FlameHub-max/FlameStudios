@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Game Downloads</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+        }
+        .search-bar {
+            margin: 20px auto;
+            max-width: 400px;
+            text-align: center;
+        }
+        .search-bar input {
+            width: 80%;
+            padding: 10px;
+            font-size: 16px;
+        }
+        .categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .category-btn {
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .category-btn:hover {
+            background-color: #777;
+        }
+        .game-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px;
+        }
+        .game-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            margin: 10px;
+            padding: 20px;
+            width: 250px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .game-card img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+        .play-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        .play-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Free Game Library</h1>
+    <p>Play official or open-source games safely</p>
+</header>
+
+<div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search for a game..." onkeyup="searchGames()">
+</div>
+
+<div class="categories">
+    <button class="category-btn" onclick="filterGames('all')">All</button>
+    <button class="category-btn" onclick="filterGames('puzzle')">Puzzle</button>
+    <button class="category-btn" onclick="filterGames('adventure')">Adventure</button>
+    <button class="category-btn" onclick="filterGames('strategy')">Strategy</button>
+    <button class="category-btn" onclick="filterGames('sandbox')">Sandbox</button>
+    <button class="category-btn" onclick="filterGames('chess')">Chess</button>
+</div>
+
+<div class="game-list" id="gameList">
+
+    <!-- Puzzle Games -->
+    <div class="game-card" data-category="puzzle">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/2048_game.png" alt="2048">
+        <h2>2048</h2>
+        <p>A simple and addictive puzzle game.</p>
+        <a href="https://gabrielecirulli.github.io/2048/" class="play-btn" target="_blank">Play</a>
+    </div>
+
+    <div class="game-card" data-category="puzzle">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Hex-a-hop.png" alt="Hex-a-Hop">
+        <h2>Hex-a-Hop</h2>
+        <p>A hexagonal puzzle game where you solve tiles to advance.</p>
+        <a href="https://hexa-hop.sourceforge.io/" class="play-btn" target="_blank">Play</a>
+    </div>
+
+    <div class="game-card" data-category="puzzle">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Ltris_screenshot.png" alt="LTris">
+        <h2>LTris</h2>
+        <p>A simple but challenging Tetris clone.</p>
+        <a href="http://ltris.sourceforge.net/" class="play-btn" target="_blank">Play</a>
+    </div>
+
+    <!-- Adventure Games -->
+    <div class="game-card" data-category="adventure">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/SuperTux_Logo.png" alt="SuperTux">
+        <h2>SuperTux</h2>
+        <p>A classic 2D platformer inspired by Mario.</p>
+        <a href="https://www.supertux.org/download.html" class="play-btn" target="_blank">Play</a>
+    </div>
+
+    <div class="game-card" data-category="adventure">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Minetest-Logo.png" alt="Minetest">
+        <h2>Minetest</h2>
+        <p>An open-source voxel sandbox game similar to Minecraft.</p>
+        <a href="https://www.minetest.net/downloads/" class="play-btn" target="_blank">Play</a>
+    </div>
+
+    <div class="game-card" data-category="adventure">
+        <img src="https://upload.wikimedia.org/wikipedia/en/3/34/Subway_Surfers_cover.png" alt="Subway Surfers">
+        <h2>Subway Surfers</h2>
+        <p>A fun endless runner game where you dodge trains and obstacles.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf" class="play-btn" target="_blank">Play</a>
+    </div>
+
+    <!-- Strategy Games -->
+    <div class="game-card" data-category="strategy">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/OpenRA_logo.png" alt="OpenRA">
+        <h2>OpenRA</h2>
+        <p>A modernized version of classic RTS games like Red Alert.</p>
+        <a href="https://www.openra.net/download/" class="play-btn" target="_blank">Play</a>
+    </div>
+
+    <div class="game-card" data-category="strategy">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Freeciv_logo.png" alt="Freeciv">
+        <h2>Freeciv</h2>
+        <p>A free and open-source strategy game inspired by Civilization.</p>
+        <a href="https://www.freeciv.org/download" class="play-btn" target="_blank">Play</a>
+    </div>
+
+    <div class="game-card" data-category="strategy">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Wesnoth_screenshot.png" alt="Battle for Wesnoth">
+        <h2>Battle for Wesnoth</h2>
+        <p>An open-source turn-based strategy game with campaigns.</p>
+        <a href="https://www.wesnoth.org/downloads/" class="play-btn" target="_blank">Play</a>
+    </div>
+
+    <!-- Sandbox Games -->
+    <div class="game-card" data-category="sandbox">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/0ad_logo.png" alt="0 A.D.">
+        <h2>0 A.D.</h2>
+        <p>An open-source historical RTS game with sandbox elements.</p>
+        <a href="https://play0ad.com/download/" class="play-btn" target="_blank">Play</a>
+    </div>
+
+    <div class="game-card" data-category="sandbox">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Terasology_Screenshot.jpg" alt="Terasology">
+        <h2>Terasology</h2>
+        <p>An open-source sandbox voxel world, similar to Minecraft.</p>
+        <a href="https://terasology.org/" class="play-btn" target="_blank">Play</a>
+    </div>
+
+    <!-- Chess Game -->
+    <div class="game-card" data-category="chess">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Chess_board_opening_staunton.jpg" alt="Chess">
+        <h2>Chess</h2>
+        <p>Play chess online against AI or other players.</p>
+        <a href="https://www.chess.com/play/computer" class="play-btn" target="_blank">Play</a>
+    </div>
+
+</div>
+
+<script>
+    function searchGames() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let games = document.getElementsByClassName('game-card');
+
+        for (let i = 0; i < games.length; i++) {
+            let title = games[i].getElementsByTagName('h2')[0].innerText.toLowerCase();
+            if (title.includes(input)) {
+                games[i].style.display = '';
+            } else {
+                games[i].style.display = 'none';
+            }
+        }
+    }
+
+    function filterGames(category) {
+        let games = document.getElementsByClassName('game-card');
+        for (let i = 0; i < games.length; i++) {
+            if (category === 'all' || games[i].dataset.category === category) {
+                games[i].style.display = '';
+            } else {
+                games[i].style.display = 'none';
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
